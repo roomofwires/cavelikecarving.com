@@ -54,28 +54,6 @@
         opacity: 1;
         transform: translateY(0);
       }
-      #video-dialog {
-        width: min(960px, calc(100vw - 32px));
-        max-height: calc(100dvh - 32px);
-        margin: auto;
-        padding: 16px;
-        border: 1px solid #333;
-        border-radius: 8px;
-        background: #080808;
-        color: #eee;
-      }
-      #video-dialog::backdrop {
-        background: rgba(0, 0, 0, 0.85);
-      }
-      #video-dialog video {
-        display: block;
-        width: 100%;
-        max-height: calc(100dvh - 120px);
-        background: #000;
-      }
-      html:has(#video-dialog[open]) {
-        overflow: hidden;
-      }
     </style>
   </head>
   <body
@@ -214,7 +192,7 @@
       <section id="listen" class="reveal border-y border-white/10 py-24">
         <div class="mx-auto max-w-6xl px-4">
           <h2 class="font-display text-3xl tracking-wide text-white/90">
-            Latest tracks:
+            Latest:
           </h2>
           <ul id="tracks" class="mt-8 space-y-6">
             <li class="flex items-start gap-4">
@@ -225,22 +203,15 @@
               />
               <div>
                 <div class="text-white/90 font-medium">
-                  <button
-                    id="open-video"
-                    type="button"
-                    aria-haspopup="dialog"
-                    aria-controls="video-dialog"
-                    class="text-left hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer"
+                  <a
+                    class="hover:text-accent"
+                    href="https://mahorka.bandcamp.com/album/unprocessed-battle-meat"
+                    >&gt; Unprocessed Battle Meat</a
                   >
-                    &gt; Unprocessed Battle Meat
-                  </button>
                 </div>
                 <p class="text-sm text-white/60">
                   Debut album out now on
-                  <a
-                    href="https://mahorka.bandcamp.com/album/unprocessed-battle-meat"
-                    >Mahorka Records</a
-                  >
+                  <a href="https://mahorka.org">Mahorka Records</a>
                   - a limited edition cassette is also available
                 </p>
               </div>
@@ -261,7 +232,7 @@
                   >
                 </div>
                 <p class="text-sm text-white/60">
-                  pre-release featuring on Dark Train radio
+                  Pre-release featuring on Dark Train #46 - mix by Rupert Lally
                 </p>
               </div>
             </li>
@@ -390,56 +361,7 @@
       </footer>
     </main>
 
-    <dialog id="video-dialog" aria-label="Unprocessed Battle Meat video">
-      <div class="flex justify-end mb-2">
-        <button
-          id="close-video"
-          type="button"
-          autofocus
-          class="hover:text-accent p-2 text-2xl leading-none"
-          aria-label="Close video"
-        >
-          &times;
-        </button>
-      </div>
-      <video id="album-video" controls playsinline preload="none">
-        <source src="assets/unprocessed-battle-meat.mp4" type="video/mp4" />
-        <p><a href="assets/unprocessed-battle-meat.mp4">Watch the video</a></p>
-      </video>
-    </dialog>
-
     <script>
-      const videoDialog = document.getElementById("video-dialog");
-      const albumVideo = document.getElementById("album-video");
-      const openVideo = document.getElementById("open-video");
-      openVideo.addEventListener("click", () => {
-        videoDialog.showModal();
-        albumVideo.currentTime = 0;
-        albumVideo.play().catch(() => {
-          // Playback controls remain available if the browser blocks autoplay.
-        });
-      });
-      document
-        .getElementById("close-video")
-        .addEventListener("click", () => videoDialog.close());
-      videoDialog.addEventListener("click", (event) => {
-        const bounds = videoDialog.getBoundingClientRect();
-        if (
-          event.target === videoDialog &&
-          (event.clientX < bounds.left ||
-            event.clientX > bounds.right ||
-            event.clientY < bounds.top ||
-            event.clientY > bounds.bottom)
-        ) {
-          videoDialog.close();
-        }
-      });
-      videoDialog.addEventListener("close", () => {
-        albumVideo.pause();
-        albumVideo.currentTime = 0;
-        openVideo.focus();
-      });
-
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
